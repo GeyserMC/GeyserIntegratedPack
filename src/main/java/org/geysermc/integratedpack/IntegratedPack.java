@@ -60,11 +60,11 @@ public class IntegratedPack {
     public static void main(String[] args) {
         Instant start = Instant.now();
         try {
-            log("===GeyserIntegratedPack Compiler===");
+            info("===GeyserIntegratedPack Compiler===");
 
             // Step 1: Extract the GeyserIntegratedPack data to a working folder
 
-            log("Extracting pre-made integrated pack data to folder...");
+            info("Extracting pre-made integrated pack data to folder...");
             // there are probably better ways to do this, but this is the way im doing it
             Resources.extractFolder("integratedpack", WORKING_PATH);
 
@@ -76,7 +76,7 @@ public class IntegratedPack {
 
             /* Step 3: Rendering sprites in a format that we use in the resource pack */
             for (Renderer renderer : RENDERERS) {
-                log("Rendering " + renderer.getName() + "...");
+                info("Rendering " + renderer.getName() + "...");
                 File destinationFolder = renderer.getDestinationPath().toFile().getParentFile();
                 if (!destinationFolder.exists()) {
                     if (!destinationFolder.mkdirs()) {
@@ -87,11 +87,11 @@ public class IntegratedPack {
             }
 
             // Step 4: Compile pack folder into a mcpack.
-            log("Zipping as GeyserIntegratedPack.mcpack...");
+            info("Zipping as GeyserIntegratedPack.mcpack...");
             FileUtils.zipFolder(WORKING_PATH, Path.of("GeyserIntegratedPack.mcpack"));
 
             // Step 5: Cleanup temporary folders and files
-            log("Clearing temporary files...");
+            info("Clearing temporary files...");
             clientJar.close();
             FileUtils.deleteDirectory(WORKING_PATH);
 
@@ -99,7 +99,7 @@ public class IntegratedPack {
             DecimalFormat r3 = new DecimalFormat("0.000");
             Instant finish = Instant.now();
 
-            log("===Done! (" + r3.format(Duration.between(start, finish).toMillis() / 1000.0d) + "s)===");
+            info("===Done! (" + r3.format(Duration.between(start, finish).toMillis() / 1000.0d) + "s)===");
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -110,7 +110,25 @@ public class IntegratedPack {
      *
      * @param message The message to log.
      */
-    public static void log(String message) {
-        System.out.println(message);
+    public static void info(String message) {
+        System.out.println("[\u001B[34mINF\u001B[0m] " + message);
+    }
+
+    /**
+     * Prints a warning to the console.
+     *
+     * @param message The message to log.
+     */
+    public static void warn(String message) {
+        System.out.println("[\u001B[33mWRN\u001B[0m] " + message);
+    }
+
+    /**
+     * Prints an error to the console.
+     *
+     * @param message The message to log.
+     */
+    public static void error(String message) {
+        System.out.println("[\u001B[31mERR\u001B[0m] " + message);
     }
 }

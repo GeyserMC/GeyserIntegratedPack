@@ -25,6 +25,10 @@
 
 package org.geysermc.integratedpack;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -34,6 +38,7 @@ import java.nio.charset.Charset;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.Map;
 import java.util.zip.ZipFile;
 
 public class JavaResources {
@@ -48,15 +53,16 @@ public class JavaResources {
         CLIENT_JAR = clientJar;
 
         try {
-            // Get the files we need to copy from the jar to the pack.
-            String str = Resources.getAsText("required_files.txt");
-            for (String line : str.lines().toList()) {
-                String[] paths = line.split(" ");
-                String jarAssetPath = paths[0];
-                String destinationPath = paths[1];
+            JsonObject required = JsonParser.parseString(Resources.getAsText("required_files.json")).getAsJsonObject();
+
+            JsonObject files = required.getAsJsonObject("files");
+
+            for (Map.Entry<String, JsonElement> entry : files.entrySet()) {
+                String jarAssetPath = entry.getKey();
+                String destinationPath = entry.getValue().getAsString();
                 InputStream asset = getAsStream(jarAssetPath);
 
-                IntegratedPack.log("Copying " + jarAssetPath + " to " + destinationPath + "...");
+                IntegratedPack.info("Copying " + jarAssetPath + " to " + destinationPath + "...");
 
                 String assetFileName = Path.of(jarAssetPath).toFile().getName();
                 Path destination = IntegratedPack.WORKING_PATH.resolve(destinationPath).resolve(assetFileName);
@@ -64,7 +70,7 @@ public class JavaResources {
                 File destinationFolder = IntegratedPack.WORKING_PATH.resolve(destinationPath).toFile();
                 if (!destinationFolder.exists()) {
                     if (!destinationFolder.mkdirs()) {
-                        IntegratedPack.log("Could not make directories for copying " + jarAssetPath + " to " + destinationPath + "!");
+                        IntegratedPack.info("Could not make directories for copying " + jarAssetPath + " to " + destinationPath + "!");
                         continue;
                     }
                 }
@@ -72,6 +78,33 @@ public class JavaResources {
                 Files.copy(asset, destination, StandardCopyOption.REPLACE_EXISTING);
             }
 
+            JsonObject assets = required.getAsJsonObject("assets");
+
+            IntegratedPack.info("Fetching asset list...");
+            for (Map.Entry<String, JsonElement> entry : assets.entrySet()) {
+                String sourcePath = entry.getKey();
+                String destinationPath = entry.getValue().getAsString();
+
+                String assetFileName = Path.of(sourcePath).toFile().getName();
+                Path destination = IntegratedPack.WORKING_PATH.resolve(destinationPath).resolve(assetFileName);
+
+                File destinationFolder = IntegratedPack.WORKING_PATH.resolve(destinationPath).toFile();
+                if (!destinationFolder.exists()) {
+                    if (!destinationFolder.mkdirs()) {
+                        IntegratedPack.info("Could not make directories for copying " + sourcePath + " (asset) to " + destinationPath + "!");
+                        continue;
+                    }
+                }
+
+                LauncherMetaWrapper.Asset asset = LauncherMetaWrapper.ASSET_INDEX.objects().get(sourcePath);
+
+                if (asset == null) {
+                    IntegratedPack.warn("Asset " + sourcePath + " is null, it will not be included.");
+                    continue;
+                }
+
+                Files.copy(WebUtils.request(asset.url()), destination, StandardCopyOption.REPLACE_EXISTING);
+            }
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

@@ -3,16 +3,18 @@ package org.geysermc.integratedpack;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.security.MessageDigest;
 import java.util.List;
 import java.util.Map;
 
 public class LauncherMetaWrapper {
+    public static AssetIndex ASSET_INDEX;
     private static final Path CLIENT_JAR = IntegratedPack.TEMP_PATH.resolve("client.jar");
     private static final String LAUNCHER_META_URL = "https://launchermeta.mojang.com/mc/game/version_manifest.json";
 
     public static Path getLatest() {
-        IntegratedPack.log("Downloading " + Constants.JAVA_TARGET_VERSION + " client.jar from Mojang...");
+        IntegratedPack.info("Downloading " + Constants.JAVA_TARGET_VERSION + " client.jar from Mojang...");
 
         VersionManifest versionManifest = Constants.GSON.fromJson(WebUtils.getAsString(LAUNCHER_META_URL), VersionManifest.class);
 
@@ -23,14 +25,22 @@ public class LauncherMetaWrapper {
                 if (!Files.exists(CLIENT_JAR) || !client.sha1.equals(getSha1(CLIENT_JAR))) {
                     // Download the client jar
                     try (InputStream in = WebUtils.request(client.url())) {
-                        Files.copy(in, CLIENT_JAR);
+                        Files.copy(in, CLIENT_JAR, StandardCopyOption.REPLACE_EXISTING);
                     } catch (Exception e) {
                         throw new RuntimeException("Could not download client jar", e);
                     }
                 } else {
-                    IntegratedPack.log("Client jar already exists and is up to date.");
+                    IntegratedPack.info("Client jar already exists and is up to date.");
                 }
+
+                ASSET_INDEX = Constants.GSON.fromJson(WebUtils.getAsString(versionInfo.assetIndex.url), AssetIndex.class);
+                break;
             }
+        }
+
+        if (ASSET_INDEX == null) {
+            IntegratedPack.error("No version found for " + Constants.JAVA_TARGET_VERSION + " aborting...");
+            System.exit(-1);
         }
 
         return CLIENT_JAR;
@@ -80,7 +90,8 @@ public class LauncherMetaWrapper {
         String type,
         String time,
         String releaseTime,
-        Map<String, VersionDownload> downloads
+        Map<String, VersionDownload> downloads,
+        AssetIndexData assetIndex
     ) {}
 
     public record VersionDownload(
@@ -88,4 +99,19 @@ public class LauncherMetaWrapper {
         int size,
         String url
     ) {}
+
+    public record AssetIndexData(
+        String id,
+        String url
+    ) {}
+
+    public record AssetIndex(
+            Map<String, Asset> objects
+    ) {}
+
+    public record Asset(String hash) {
+        public String url() {
+            return "https://resources.download.minecraft.net/" + hash.substring(0, 2) + "/" + hash;
+        }
+    }
 }

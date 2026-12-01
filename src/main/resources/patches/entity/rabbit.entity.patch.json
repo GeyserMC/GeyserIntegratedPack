@@ -2,7 +2,8 @@
   "minecraft:client_entity": {
     "description": {
       "textures": {
-        "caerbannog": "textures/geyser/entity/rabbit/caerbannog"
+        "caerbannog": "textures/geyser/entity/rabbit/rabbit_caerbannog",
+        "baby_caerbannog": "textures/geyser/entity/rabbit/rabbit_caerbannog_baby"
       }
     }
   }
