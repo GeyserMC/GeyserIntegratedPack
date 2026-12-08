@@ -30,15 +30,15 @@ public class JsonPatchRenderer implements Renderer {
 
     @Override
     public void render() throws IOException {
-        log("Extracting JSON patches...");
+        info("Extracting JSON patches...");
         Resources.extractFolder("patches", PATCHES_PATH);
 
-        log("Patching JSON files...");
+        info("Patching JSON files...");
         try (var stream = Files.walk(PATCHES_PATH)) {
             for (var path : stream.filter(Files::isRegularFile).toList()) {
                 String patchFile = PATCHES_PATH.relativize(path).toString().replace("\\", "/");
 
-                log("Applying patch: " + patchFile);
+                info("Applying patch: " + patchFile);
                 patchJsonFile(patchFile);
             }
         }

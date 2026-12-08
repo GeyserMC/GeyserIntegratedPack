@@ -1,24 +1,466 @@
 {
   "format_version": "1.20.20",
   "sound_definitions": {
-    "close.cherry_wood_fence_gate": {
+    "geyseropt:block.bell.resonate": {
       "category": "block",
       "max_distance": null,
       "min_distance": null,
       "sounds": [
-        "sounds/block/cherry_wood_fence_gate/toggle1",
-        "sounds/block/cherry_wood_fence_gate/toggle2",
-        "sounds/block/cherry_wood_fence_gate/toggle3"
+        "sounds/geyser/block/bell/resonate",
+        {
+          "name": "sounds/geyser/block/bell/resonate",
+          "pitch": 0.85
+        },
+        {
+          "name": "sounds/geyser/block/bell/resonate",
+          "pitch": 0.9
+        }
+      ],
+      "subtitle": "subtitles.block.bell.resonate"
+    },
+    "geyseropt:block.lily_pad.place": {
+      "category": "block",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        "sounds/geyser/block/lilypad/place1",
+        "sounds/geyser/block/lilypad/place2",
+        "sounds/geyser/block/lilypad/place3",
+        "sounds/geyser/block/lilypad/place4"
+      ],
+      "subtitle": "subtitles.block.generic.place"
+    },
+    "geyseropt:entity.fishing_bobber.retrieve": {
+      "category": "neutral",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        {
+          "name": "sounds/geyser/entity/bobber/retrieve1",
+          "pitch": 2.4
+        },
+        {
+          "name": "sounds/geyser/entity/bobber/retrieve2",
+          "pitch": 2.4
+        }
+      ],
+      "subtitle": "subtitles.entity.fishing_bobber.retrieve"
+    },
+    "geyseropt:entity.boat.paddle_land": {
+      "category": "neutral",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        "sounds/geyser/entity/boat/paddle_land1",
+        "sounds/geyser/entity/boat/paddle_land2",
+        "sounds/geyser/entity/boat/paddle_land3",
+        "sounds/geyser/entity/boat/paddle_land4",
+        "sounds/geyser/entity/boat/paddle_land5",
+        "sounds/geyser/entity/boat/paddle_land6"
+      ],
+      "subtitle": "subtitles.entity.boat.paddle_land"
+    },
+    "geyseropt:entity.boat.paddle_water": {
+      "category": "neutral",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        {
+          "name": "sounds/geyser/entity/boat/paddle_water1",
+          "volume": 0.8
+        },
+        {
+          "name": "sounds/geyser/entity/boat/paddle_water2",
+          "volume": 0.8
+        },
+        {
+          "name": "sounds/geyser/entity/boat/paddle_water3",
+          "volume": 0.8
+        },
+        {
+          "name": "sounds/geyser/entity/boat/paddle_water4",
+          "volume": 0.8
+        },
+        {
+          "name": "sounds/geyser/entity/boat/paddle_water5",
+          "volume": 0.8
+        },
+        {
+          "name": "sounds/geyser/entity/boat/paddle_water6",
+          "volume": 0.8
+        },
+        {
+          "name": "sounds/geyser/entity/boat/paddle_water7",
+          "volume": 0.8
+        },
+        {
+          "name": "sounds/geyser/entity/boat/paddle_water8",
+          "volume": 0.8
+        }
+      ],
+      "subtitle": "subtitles.entity.boat.paddle_water"
+    },
+    "geyseropt:entity.illusioner.mirror_move": {
+      "category": "hostile",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        "sounds/geyser/entity/illusioner/mirror_move1",
+        "sounds/geyser/entity/illusioner/mirror_move2"
+      ],
+      "subtitle": "subtitles.entity.illusioner.mirror_move"
+    },
+    "geyseropt:entity.illusioner.prepare_blindness": {
+      "category": "hostile",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        "sounds/geyser/entity/illusioner/prepare_blind"
+      ],
+      "subtitle": "subtitles.entity.illusioner.prepare_blindness"
+    },
+    "geyseropt:entity.illusioner.prepare_mirror": {
+      "category": "hostile",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        "sounds/geyser/entity/illusioner/prepare_mirror"
+      ],
+      "subtitle": "subtitles.entity.illusioner.prepare_mirror"
+    },
+    "geyseropt:entity.player.breath": {
+      "category": "player",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        "sounds/geyser/random/breath"
       ]
     },
-    "open.cherry_wood_fence_gate": {
+    "geyseropt:entity.player.splash.high_speed": {
+      "category": "player",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        "sounds/geyser/liquid/heavy_splash"
+      ],
+      "subtitle": "subtitles.entity.generic.splash"
+    },
+    "geyseropt:entity.player.attack.knockback": {
+      "category": "player",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        {
+          "name": "sounds/geyser/entity/player/attack/knockback1",
+          "volume": 0.7
+        },
+        {
+          "name": "sounds/geyser/entity/player/attack/knockback2",
+          "volume": 0.7
+        },
+        {
+          "name": "sounds/geyser/entity/player/attack/knockback3",
+          "volume": 0.7
+        },
+        {
+          "name": "sounds/geyser/entity/player/attack/knockback4",
+          "volume": 0.7
+        }
+      ],
+      "subtitle": "subtitles.entity.player.attack.knockback"
+    },
+    "geyseropt:entity.player.attack.sweep": {
+      "category": "player",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        {
+          "name": "sounds/geyser/entity/player/attack/sweep1",
+          "volume": 0.7
+        },
+        {
+          "name": "sounds/geyser/entity/player/attack/sweep2",
+          "volume": 0.7
+        },
+        {
+          "name": "sounds/geyser/entity/player/attack/sweep3",
+          "volume": 0.7
+        },
+        {
+          "name": "sounds/geyser/entity/player/attack/sweep4",
+          "volume": 0.7
+        },
+        {
+          "name": "sounds/geyser/entity/player/attack/sweep5",
+          "volume": 0.7
+        },
+        {
+          "name": "sounds/geyser/entity/player/attack/sweep6",
+          "volume": 0.7
+        },
+        {
+          "name": "sounds/geyser/entity/player/attack/sweep7",
+          "volume": 0.7
+        }
+      ],
+      "subtitle": "subtitles.entity.player.attack.sweep"
+    },
+    "geyseropt:entity.puffer_fish.blow_out": {
+      "category": "neutral",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        {
+          "name": "sounds/geyser/entity/pufferfish/blow_out1",
+          "volume": 0.7
+        },
+        {
+          "name": "sounds/geyser/entity/pufferfish/blow_out2",
+          "volume": 0.7
+        }
+      ],
+      "subtitle": "subtitles.entity.puffer_fish.blow_out"
+    },
+    "geyseropt:entity.puffer_fish.blow_up": {
+      "category": "neutral",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        {
+          "name": "sounds/geyser/entity/pufferfish/blow_up1",
+          "volume": 0.45
+        },
+        {
+          "name": "sounds/geyser/entity/pufferfish/blow_up2",
+          "volume": 0.45
+        }
+      ],
+      "subtitle": "subtitles.entity.puffer_fish.blow_up"
+    },
+    "geyseropt:entity.puffer_fish.sting": {
+      "category": "neutral",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        "sounds/geyser/entity/pufferfish/sting1",
+        "sounds/geyser/entity/pufferfish/sting2"
+      ],
+      "subtitle": "subtitles.entity.puffer_fish.sting"
+    },
+    "geyseropt:entity.skeleton_horse.ambient_water": {
+      "category": "neutral",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        "sounds/geyser/entity/skeleton_horse/water/idle1",
+        "sounds/geyser/entity/skeleton_horse/water/idle2",
+        "sounds/geyser/entity/skeleton_horse/water/idle3",
+        "sounds/geyser/entity/skeleton_horse/water/idle4",
+        "sounds/geyser/entity/skeleton_horse/water/idle5"
+      ],
+      "subtitle": "subtitles.entity.skeleton_horse.ambient"
+    },
+    "geyseropt:entity.skeleton_horse.gallop_water": {
+      "category": "neutral",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        {
+          "name": "sounds/geyser/entity/skeleton_horse/water/gallop1",
+          "volume": 0.45
+        },
+        {
+          "name": "sounds/geyser/entity/skeleton_horse/water/gallop2",
+          "volume": 0.45
+        },
+        {
+          "name": "sounds/geyser/entity/skeleton_horse/water/gallop3",
+          "volume": 0.45
+        },
+        {
+          "name": "sounds/geyser/entity/skeleton_horse/water/gallop4",
+          "volume": 0.45
+        }
+      ],
+      "subtitle": "subtitles.entity.horse.gallop"
+    },
+    "geyseropt:entity.skeleton_horse.jump_water": {
+      "category": "neutral",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        {
+          "name": "sounds/geyser/entity/skeleton_horse/water/jump",
+          "volume": 0.8
+        }
+      ],
+      "subtitle": "subtitles.entity.skeleton_horse.jump_water"
+    },
+    "geyseropt:entity.skeleton_horse.step_water": {
+      "category": "neutral",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        {
+          "name": "sounds/geyser/entity/skeleton_horse/water/soft1",
+          "volume": 0.6
+        },
+        {
+          "name": "sounds/geyser/entity/skeleton_horse/water/soft2",
+          "volume": 0.6
+        },
+        {
+          "name": "sounds/geyser/entity/skeleton_horse/water/soft3",
+          "volume": 0.6
+        },
+        {
+          "name": "sounds/geyser/entity/skeleton_horse/water/soft4",
+          "volume": 0.6
+        },
+        {
+          "name": "sounds/geyser/entity/skeleton_horse/water/soft5",
+          "volume": 0.6
+        },
+        {
+          "name": "sounds/geyser/entity/skeleton_horse/water/soft6",
+          "volume": 0.6
+        }
+      ],
+      "subtitle": "subtitles.block.generic.footsteps"
+    },
+    "geyseropt:entity.small_sulfur_cube.eat": {
+      "category": "neutral",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        {
+          "name": "sounds/geyser/entity/small_sulfur_cube/eat1",
+          "pitch": 0.75
+        },
+        {
+          "name": "sounds/geyser/entity/small_sulfur_cube/eat2",
+          "pitch": 0.75
+        }
+      ],
+      "subtitle": "subtitles.entity.small_sulfur_cube.eat"
+    },
+    "geyseropt:entity.zombie.attack_iron_door": {
+      "category": "hostile",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        "sounds/geyser/entity/zombie/metal1",
+        "sounds/geyser/entity/zombie/metal2",
+        "sounds/geyser/entity/zombie/metal3"
+      ],
+      "subtitle": "subtitles.block.generic.break"
+    },
+    "geyseropt:entity.zombie.infect": {
+      "category": "hostile",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        "sounds/geyser/entity/zombie/infect"
+      ],
+      "subtitle": "subtitles.entity.zombie.infect"
+    },
+    "geyseropt:event.mob_effect.freezing": {
+      "category": "player",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        "sounds/geyser/mob_effects/freezing"
+      ],
+      "subtitle": "subtitles.event.mob_effect.freezing"
+    },
+    "geyseropt:item.crop.plant": {
       "category": "block",
       "max_distance": null,
       "min_distance": null,
       "sounds": [
-        "sounds/block/cherry_wood_fence_gate/toggle1",
-        "sounds/block/cherry_wood_fence_gate/toggle2",
-        "sounds/block/cherry_wood_fence_gate/toggle3"
+        {
+          "name": "sounds/geyser/item/plant/crop1",
+          "volume": 0.45
+        },
+        {
+          "name": "sounds/geyser/item/plant/crop1",
+          "pitch": 1.2,
+          "volume": 0.45
+        },
+        {
+          "name": "sounds/geyser/item/plant/crop2",
+          "volume": 0.45
+        },
+        {
+          "name": "sounds/geyser/item/plant/crop2",
+          "pitch": 1.2,
+          "volume": 0.45
+        },
+        {
+          "name": "sounds/geyser/item/plant/crop3",
+          "volume": 0.45
+        },
+        {
+          "name": "sounds/geyser/item/plant/crop3",
+          "pitch": 1.2,
+          "volume": 0.45
+        },
+        {
+          "name": "sounds/geyser/item/plant/crop4",
+          "volume": 0.45
+        },
+        {
+          "name": "sounds/geyser/item/plant/crop4",
+          "pitch": 1.2,
+          "volume": 0.45
+        },
+        {
+          "name": "sounds/geyser/item/plant/crop5",
+          "volume": 0.45
+        },
+        {
+          "name": "sounds/geyser/item/plant/crop5",
+          "pitch": 1.2,
+          "volume": 0.45
+        },
+        {
+          "name": "sounds/geyser/item/plant/crop6",
+          "volume": 0.45
+        },
+        {
+          "name": "sounds/geyser/item/plant/crop6",
+          "pitch": 1.2,
+          "volume": 0.45
+        }
+      ],
+      "subtitle": "subtitles.block.generic.place"
+    },
+    "geyseropt:item.armor.equip_turtle": {
+      "category": "player",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        "sounds/geyser/entity/turtle/armor",
+        {
+          "name": "sounds/geyser/entity/turtle/armor",
+          "pitch": 0.85
+        },
+        {
+          "name": "sounds/geyser/entity/turtle/armor",
+          "pitch": 1.1
+        }
+      ],
+      "subtitle": "subtitles.item.armor.equip_turtle"
+    },
+    "geyseropt:ui.toast.challenge_complete": {
+      "category": "ui",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        {
+          "name": "sounds/geyser/ui/toast/challenge_complete",
+          "volume": 0.6
+        }
       ]
     }
   }

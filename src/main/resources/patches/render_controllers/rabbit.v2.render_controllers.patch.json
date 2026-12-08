@@ -1,0 +1,10 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.rabbit.v2": {
+      "textures": [
+        "query.get_name == 'Toast' ? (query.is_baby ? Texture.baby_toast : Texture.toast) : (q.is_bribed ? (query.is_baby ? Texture.baby_caerbannog : Texture.caerbannog) : (query.is_baby ? Array.baby_skins[query.variant] : Array.skins[query.variant]))"
+      ]
+    }
+  }
+}

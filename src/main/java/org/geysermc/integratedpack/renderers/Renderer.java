@@ -64,7 +64,15 @@ public interface Renderer {
      */
     void render() throws IOException;
 
-    default void log(String message) {
-        IntegratedPack.log(message);
+    default void info(String message) {
+        IntegratedPack.info(message);
+    }
+
+    default void warn(String message) {
+        IntegratedPack.warn(message);
+    }
+
+    default void error(String message) {
+        IntegratedPack.error(message);
     }
 }
