@@ -61,18 +61,26 @@ public class JsonPatchRenderer implements Renderer {
     }
 
     /**
-     * Merges two JsonObjects. In case of conflicts, values from obj2 take precedence.
+     * Merges two JsonObjects. In case of conflicts, values from the overlay take precedence.
      * If both values are JsonObjects, they are merged recursively.
      *
-     * @param obj1 The first JsonObject
-     * @param obj2 The second JsonObject
+     * <p>Keys in obj2 starting with an exclamation mark will be removed from the base.</p>
+     *
+     * @param base The first JsonObject
+     * @param overlay The second JsonObject
      * @return The merged JsonObject
      */
-    private static JsonObject mergeJsonObjects(JsonObject obj1, JsonObject obj2) {
-        JsonObject merged = obj1.deepCopy(); // Start with a copy of the first
+    private static JsonObject mergeJsonObjects(JsonObject base, JsonObject overlay) {
+        JsonObject merged = base.deepCopy(); // Start with a copy of the first
 
-        for (String key : obj2.keySet()) {
-            JsonElement value2 = obj2.get(key);
+        for (String key : overlay.keySet()) {
+            if (key.length() > 1 && key.startsWith("!")) {
+                merged.remove(key.substring(1));
+                continue;
+            }
+
+            JsonElement value2 = overlay.get(key);
+
             if (merged.has(key)) {
                 JsonElement value1 = merged.get(key);
 

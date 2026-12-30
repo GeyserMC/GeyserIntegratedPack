@@ -1,0 +1,43 @@
+{
+  "particle_effect": {
+    "components": {
+      "minecraft:particle_appearance_tinting": {
+        "color": {
+          "gradient": [
+            [
+              "variable.geyseropt_from_color.r",
+              "variable.geyseropt_from_color.g",
+              "variable.geyseropt_from_color.b",
+              1
+            ],
+            [
+              "variable.geyseropt_to_color.r",
+              "variable.geyseropt_to_color.g",
+              "variable.geyseropt_to_color.b",
+              1
+            ]
+          ],
+          "interpolant": "variable.particle_age"
+        }
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "(variable.particle_random_3 * 0.075 + 0.075) * variable.geyseropt_scale",
+          "(variable.particle_random_3 * 0.075 + 0.075) * variable.geyseropt_scale"
+        ]
+      },
+      "minecraft:particle_initial_speed": [
+        "Math.random(-0.2, 0.2)",
+        "Math.random(0.0, 0.25)",
+        "Math.random(-0.2, 0.2)"
+      ],
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "math.max(((8 / (math.random(0.0, 1.0) * 0.8 + 0.2)) / 20) * variable.geyseropt_scale, 0.05)"
+      },
+      "minecraft:particle_motion_dynamic": {
+        "linear_acceleration": [0, 0, 0],
+        "linear_drag_coefficient": 0.3
+      }
+    }
+  }
+}
